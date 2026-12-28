@@ -1,0 +1,5 @@
+{
+  "max_decimal_places": 4,
+  "require_tz": true,
+  "preserve_nil": true
+}
