@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soap-rest-mapping-verifier"
+version = "1.0.0"
+description = "SOAP/XML to REST/JSON semantic-loss verifier for banking API migrations."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Lesley Cherian", email = "lesleycherianoffice@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+soap-rest-verify = "soap_rest_mapping_verifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
