@@ -1,231 +1,193 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>soap-rest-mapping-verifier :: Technical Case Study Explorer</title>
-<style>
-  :root {
-    --bg: #090d1a;
-    --bg-card: rgba(18, 25, 45, 0.78);
-    --border: rgba(244, 114, 182, 0.22);
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --pink: #f43f8e;
-    --pink-soft: #f9a8d4;
-    --rose-glow: rgba(244, 63, 142, 0.34);
-    --nav-bg: linear-gradient(90deg, #fce7f3 0%, #fbcfe8 55%, #f9a8d4 100%);
-    --nav-text: #1e1b2e;
-  }
-  [data-theme="light"] {
-    --bg: #fdf2f8;
-    --bg-card: rgba(255, 255, 255, 0.92);
-    --border: rgba(219, 39, 119, 0.2);
-    --text: #0f172a;
-    --muted: #475569;
-    --pink: #db2777;
-    --pink-soft: #be185d;
-    --rose-glow: rgba(219, 39, 119, 0.18);
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background:
-      radial-gradient(circle at 82% 14%, var(--rose-glow), transparent 34%),
-      radial-gradient(circle at 14% 48%, rgba(168, 85, 247, 0.16), transparent 38%),
-      var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-  }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
-  /* Floating blush pill navbar inspired by editorial neon-noir layout */
-  .pill-nav {
-    max-width: 820px; margin: 0 auto 38px;
-    background: var(--nav-bg); color: var(--nav-text);
-    border-radius: 999px; padding: 8px 14px 8px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    box-shadow: 0 10px 34px rgba(244, 63, 142, 0.28);
-    flex-wrap: wrap;
-  }
-  .brand { font-weight: 800; letter-spacing: 0.04em; font-size: 0.92rem; text-transform: uppercase; }
-  .nav-links { display: flex; gap: 16px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; }
-  .nav-links a { color: var(--nav-text); text-decoration: none; opacity: 0.85; }
-  .nav-links a:hover { opacity: 1; text-decoration: underline; }
-  .nav-cta {
-    background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff;
-    border: none; border-radius: 999px; padding: 7px 16px; font-size: 0.8rem;
-    font-weight: 700; text-decoration: none; cursor: pointer;
-  }
-  /* Split Hero */
-  .hero {
-    display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 32px;
-    align-items: center; margin-bottom: 34px;
-  }
-  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
-  .eyebrow {
-    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--pink-soft); font-weight: 700;
-  }
-  h1 { margin: 8px 0 8px; font-size: 2.35rem; line-height: 1.15; letter-spacing: -0.02em; }
-  .cursor-sub { color: var(--pink-soft); font-size: 1.18rem; font-weight: 700; margin: 0 0 14px; }
-  .hero-desc { color: var(--muted); font-size: 0.96rem; margin: 0 0 22px; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn-primary {
-    background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff;
-    padding: 10px 20px; border-radius: 999px; text-decoration: none;
-    font-weight: 700; font-size: 0.88rem; box-shadow: 0 6px 24px rgba(244, 63, 142, 0.42);
-  }
-  .btn-ghost {
-    background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
-    padding: 9px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.84rem;
-  }
-  .emblem-box {
-    display: flex; justify-content: center; align-items: center;
-    filter: drop-shadow(0 0 28px rgba(244, 63, 142, 0.42));
-  }
-  /* Gradient Tech Ribbon */
-  .ribbon {
-    background: linear-gradient(90deg, rgba(76, 29, 149, 0.65), rgba(190, 24, 93, 0.78), rgba(157, 23, 77, 0.68));
-    border-top: 1px solid rgba(249, 168, 212, 0.25);
-    border-bottom: 1px solid rgba(249, 168, 212, 0.25);
-    padding: 13px 20px; margin: 0 -20px 38px;
-    display: flex; justify-content: center; flex-wrap: wrap; gap: 28px;
-  }
-  .rib-item { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.86rem; color: #fdf2f8; }
-  .rib-dot { width: 8px; height: 8px; border-radius: 50%; background: #f9a8d4; box-shadow: 0 0 10px #f9a8d4; }
-  /* KPI Bento */
-  .section-head { text-align: center; margin: 0 0 22px; }
-  .section-head h2 { margin: 0; font-size: 1.55rem; color: var(--pink-soft); }
-  .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
-  .bento {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px; margin-bottom: 34px;
-  }
-  .card {
-    background: var(--bg-card); border: 1px solid var(--border);
-    backdrop-filter: blur(12px); border-radius: 16px; padding: 20px;
-  }
-  .kpi-l { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-  .kpi-v { font-size: 1.75rem; font-weight: 800; margin: 6px 0 2px; }
-  .kpi-s { font-size: 0.84rem; color: var(--muted); }
-  /* Explorer Table */
-  .search-bar {
-    background: rgba(9, 13, 26, 0.65); color: var(--text); border: 1px solid var(--border);
-    padding: 9px 14px; border-radius: 999px; min-width: 280px; margin-bottom: 16px;
-  }
-  [data-theme="light"] .search-bar { background: #fff; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
-  th { color: var(--pink-soft); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
-  /* ADR Cards */
-  .adr-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px; margin-top: 26px;
-  }
-  .adr-card {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 18px;
-  }
-  .adr-head { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--pink-soft); }
-  .adr-card h4 { margin: 8px 0 6px; font-size: 0.98rem; }
-  .adr-card p { margin: 0 0 12px; font-size: 0.84rem; color: var(--muted); }
-  .adr-pill {
-    display: inline-block; padding: 3px 10px; border-radius: 999px;
-    background: rgba(244, 63, 142, 0.16); color: var(--pink-soft); font-size: 0.74rem; font-weight: 700;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>soap-rest-mapping-verifier | Moon Spell Case Study</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="wrap">
-  <nav class="pill-nav">
-    <span class="brand">LESLEY CHERIAN</span>
-    <div class="nav-links">
-      <a href="https://levi5785.github.io/">PORTFOLIO</a>
-      <a href="#kpis">METRICS</a>
-      <a href="#explorer">EXPLORER</a>
-      <a href="#adrs">DECISIONS</a>
-    </div>
-    <a class="nav-cta" href="https://github.com/levi5785/soap-rest-mapping-verifier">GitHub Repo</a>
-  </nav>
-
-  <section class="hero">
-    <div>
-      <div class="eyebrow">TECHNICAL CASE STUDY // levi5785</div>
-      <h1>soap-rest-mapping-verifier</h1>
-      <p class="cursor-sub">SOAP/XML to REST/JSON Semantic Fidelity Verifier|</p>
-      <p class="hero-desc">Field-by-field mapping spreadsheets confirm every XML tag maps to a JSON key, so they structurally cannot detect silent precision, cardinality, timezone, or null loss.</p>
-      <div class="cta-row">
-        <a class="btn-primary" href="#explorer">Inspect Audited Findings</a>
-        <a class="btn-ghost" href="https://levi5785.github.io/">Back to Hub</a>
-        <button class="btn-ghost" id="themeBtn" type="button">Light / Dark</button>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-dot"></span>soap-rest-mapping-verifier</div>
+      <div class="nav-links">
+        <a href="#findings">Findings</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#breakdown">Loss Classes</a>
+        <a href="#explorer">Payload Explorer</a>
+        <a href="#adrs">ADRs</a>
+        <button class="btn" id="themeToggle" type="button">Velvet / Blush</button>
+        <a class="btn" href="https://github.com/levi5785/soap-rest-mapping-verifier">GitHub Repo</a>
       </div>
     </div>
-    <div class="emblem-box">
-      <svg width="260" height="240" viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luminous fintech fan emblem">
-        <defs>
-          <radialGradient id="fanGlow" cx="50%" cy="62%" r="55%">
-            <stop offset="0%" stop-color="#f43f8e" stop-opacity="0.95"/>
-            <stop offset="55%" stop-color="#ec4899" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#090d1a" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="blade" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fbcfe8"/>
-            <stop offset="55%" stop-color="#f472b6"/>
-            <stop offset="100%" stop-color="#be185d"/>
-          </linearGradient>
-        </defs>
-        <circle cx="130" cy="135" r="102" fill="url(#fanGlow)"/>
-        <path d="M130 170 L30 98 A120 120 0 0 1 230 98 Z" fill="url(#blade)" opacity="0.92"/>
-        <path d="M130 170 L54 84 M130 170 L84 68 M130 170 L114 58 M130 170 L146 58 M130 170 L176 68 M130 170 L206 84" stroke="#090d1a" stroke-width="2" opacity="0.42"/>
-        <circle cx="130" cy="170" r="24" fill="#1e1b2e" stroke="#f9a8d4" stroke-width="2.5"/>
-        <circle cx="130" cy="170" r="9" fill="#f43f8e"/>
-        <text x="130" y="218" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#f9a8d4">72 TESTS // 98.5% COV</text>
-      </svg>
-    </div>
-  </section>
+  </nav>
 
-  <div class="ribbon"><span class="rib-item"><span class="rib-dot"></span>Python 3.11+</span><span class="rib-item"><span class="rib-dot"></span>SOAP / XML</span><span class="rib-item"><span class="rib-dot"></span>REST / JSON</span><span class="rib-item"><span class="rib-dot"></span>Contract Verification</span></div>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">SOAP/XML to REST/JSON Semantic Fidelity Oracle</div>
+      <h1>soap-rest-mapping-verifier</h1>
+      <p class="lead">
+        Field-level mapping sheets and JSON Schema validators sign off on 100% of translated
+        banking payloads while silently dropping FX decimal precision, repeated fee tags,
+        timezone offsets, and <code>xsi:nil</code> semantics. This verifier audits exact
+        XML-to-JSON fidelity and fails closed in CI.
+      </p>
+      <div class="swatches" aria-label="Moon Spell Palette">
+        <span class="swatch"><i style="background:#7b5293"></i>Velvet Purple #7b5293</span>
+        <span class="swatch"><i style="background:#d9c494"></i>Moon Sand #d9c494</span>
+        <span class="swatch"><i style="background:#edabf2"></i>Orchid Lilac #edabf2</span>
+        <span class="swatch"><i style="background:#bbedef"></i>Icy Blue #bbedef</span>
+        <span class="swatch"><i style="background:#fbe3f6"></i>Blush Milk #fbe3f6</span>
+      </div>
+    </section>
 
-  <div class="section-head" id="kpis">
-    <h2>Verified Measurements</h2>
-    <p>Every figure below is machine-checked offline against committed experiment receipts.</p>
-  </div>
-  <section class="bento">
-    <div class="card"><div class="kpi-l">SILENT SEMANTIC LOSS</div><div class="kpi-v" style="color:#FB7185">22.0%</div><div class="kpi-s">88/400 schema-valid</div></div>
-    <div class="card"><div class="kpi-l">EXACT ATTRIBUTION</div><div class="kpi-v" style="color:#34D399">88/88</div><div class="kpi-s">0 false positives</div></div>
-    <div class="card"><div class="kpi-l">RESOLUTION FLOOR</div><div class="kpi-v" style="color:#FBBF24">0.321%</div><div class="kpi-s">1 / 312 clean payloads</div></div>
-    <div class="card"><div class="kpi-l">VERIFIED SUITE</div><div class="kpi-v" style="color:#f9a8d4">72 tests</div><div class="kpi-s">98.5% line coverage, zero network</div></div>
-  </section>
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Silent Semantic Loss</div>
+        <div class="kpi-val orchid">22.0%</div>
+        <div class="kpi-note">88 of 400 schema-valid pairs corrupted</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Exact Verifier Recall</div>
+        <div class="kpi-val">88/88</div>
+        <div class="kpi-note">0 flagged by Excel field-mapping sheet</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">False Positives</div>
+        <div class="kpi-val sand">0</div>
+        <div class="kpi-note">Resolution floor: 0.321% across 312 clean pairs</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Verification Suite</div>
+        <div class="kpi-val">72 tests</div>
+        <div class="kpi-note">98.8% line cov | 12/12 receipts verified</div>
+      </div>
+    </section>
 
-  <section class="card" id="explorer">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <h3 style="margin:0;color:var(--pink-soft);">Interactive Audit Records</h3>
-      <input class="search-bar" id="q" type="search" placeholder="Filter by ID, class, or status...">
-    </div>
-    <div style="overflow-x:auto;"><table><thead><tr><th>payload id</th><th>sheet</th><th>loss</th><th>gt</th></tr></thead><tbody id="tb"></tbody></table></div>
-  </section>
+    <section id="findings" class="section card prose">
+      <h2>The Uncomfortable Integration Finding</h2>
+      <p>
+        Across <strong>400 schema-valid</strong> SOAP/XML to REST/JSON payment pairs,
+        static field-mapping sheets report <strong>100% mapped</strong> with zero warnings. Running the
+        executable semantic oracle reveals <strong>88 of 400 (22.0%)</strong>
+        carry silent semantic losses: <strong>28</strong> FX precision truncations,
+        <strong>24</strong> repeated-fee cardinality collapses,
+        <strong>20</strong> stripped timezone offsets, and
+        <strong>16</strong> <code>nil</code>-to-empty-string conflations.
+      </p>
+      <div class="callout">
+        <strong>Statistical Rigor (ADR-003):</strong> Catching <strong>88/88</strong>
+        defects with <strong>0 false positives</strong> on 312 clean pairs establishes a
+        transparent false-positive resolution floor of <strong>0.321%</strong> (1 / 312).
+      </div>
+    </section>
 
-  <div class="section-head" id="adrs" style="margin-top:40px;">
-    <h2>Architecture Decisions</h2>
-    <p>Explicit trade-offs and measurement boundaries documented in docs/adr/.</p>
-  </div>
-  <section class="adr-grid"><div class="adr-card"><div class="adr-head"><span class="adr-id">ADR-001</span><span class="adr-year">2026</span></div><h4>Decimal & Cardinality</h4><p>Catches float rounding and repeated-node loss</p><span class="adr-pill">Verified Decision</span></div><div class="adr-card"><div class="adr-head"><span class="adr-id">ADR-002</span><span class="adr-year">2026</span></div><h4>Timezone & xsi:nil</h4><p>Prevents naive timestamps and null conflation</p><span class="adr-pill">Verified Decision</span></div><div class="adr-card"><div class="adr-head"><span class="adr-id">ADR-003</span><span class="adr-year">2026</span></div><h4>WSDL/ESB Boundary</h4><p>WS-Security and live XSLT need staging feeds</p><span class="adr-pill">Verified Decision</span></div></section>
-</div>
+    <section class="section card">
+      <h2>Semantic Loss Breakdown &amp; Payload Split</h2>
+      <img class="media" src="charts/overview_comparison.png" alt="SOAP to REST Silent Semantic Losses" />
+    </section>
 
-<script>
-const DATA = {"metrics": {"tests_total": 72, "coverage_line_pct": 98.5, "total_payloads": 400, "true_losses": 88, "silent_loss_pct": 22.0, "exact_matches": 88, "false_positives": 0, "resolution_floor_pct": 0.321}, "rows": [{"payload_id": "MAP-42-0001", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0002", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0003", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0004", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0005", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0006", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0007", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0008", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0009", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0010", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0011", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0012", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0013", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0014", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0015", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0016", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0017", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0018", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0019", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0020", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0021", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0022", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0023", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0024", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0025", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0026", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0027", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0028", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0029", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0030", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0031", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0032", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0033", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0034", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0035", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0036", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0037", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0038", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0039", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0040", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0041", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0042", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0043", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0044", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0045", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0046", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0047", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0048", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0049", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0050", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0051", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0052", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0053", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0054", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0055", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0056", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0057", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0058", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0059", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0060", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0061", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0062", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0063", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0064", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0065", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0066", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0067", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0068", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0069", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0070", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0071", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0072", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0073", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0074", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0075", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0076", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0077", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0078", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0079", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0080", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}]};
-const COLS = ["payload_id", "sheet", "loss", "gt"];
-function render() {
-  const s = document.getElementById("q").value.trim().toLowerCase();
-  const rows = DATA.rows.filter(r => !s || JSON.stringify(r).toLowerCase().includes(s));
-  document.getElementById("tb").innerHTML = rows.map(r => "<tr>" + COLS.map(c => `<td>${r[c]}</td>`).join("") + "</tr>").join("");
-}
-document.getElementById("q").addEventListener("input", render);
-document.getElementById("themeBtn").addEventListener("click", () => {
-  document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-});
-render();
-</script>
+    <section id="architecture" class="section card">
+      <h2>System Architecture &amp; Terminal Walkthrough</h2>
+      <div class="grid-2">
+        <div>
+          <img class="media" src="architecture.svg" alt="SOAP-to-REST Verification Architecture" />
+        </div>
+        <div>
+          <img class="media" src="evidence/demo.gif" alt="CLI Verification Terminal Walkthrough" />
+        </div>
+      </div>
+    </section>
+
+    <section id="breakdown" class="section card">
+      <h2>Semantic Loss Taxonomy (Mapping Sheet vs. Verifier)</h2>
+      <table>
+        <thead>
+          <tr><th>Loss Class</th><th>Sheet Flagged</th><th>Verifier Caught</th><th>Banking Impact</th></tr>
+        </thead>
+        <tbody><tr><td><code>precision_truncation</code></td><td>0</td><td><strong>28</strong></td><td>4-decimal FX rate rounded to 2-decimal float</td></tr>
+<tr><td><code>cardinality_collapse</code></td><td>0</td><td><strong>24</strong></td><td>Repeated XML <Fee> tags collapsed to 1 JSON element</td></tr>
+<tr><td><code>timezone_strip</code></td><td>0</td><td><strong>20</strong></td><td>UTC/GST offset (+04:00) stripped to naive timestamp</td></tr>
+<tr><td><code>null_empty_conflation</code></td><td>0</td><td><strong>16</strong></td><td>XML nil="true" converted to "" instead of null</td></tr></tbody>
+      </table>
+    </section>
+
+    <section id="explorer" class="section card">
+      <h2>Interactive Corrupted-Payload Explorer (First 80 Caught Defects)</h2>
+      <div class="controls">
+        <input id="searchBox" type="text" placeholder="Search Payload ID (e.g. MAP-42-0001)..." />
+        <select id="lossFilter">
+          <option value="ALL">All Loss Classes</option>
+          <option value="precision_truncation">precision_truncation</option>
+          <option value="cardinality_collapse">cardinality_collapse</option>
+          <option value="timezone_strip">timezone_strip</option>
+          <option value="null_empty_conflation">null_empty_conflation</option>
+        </select>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Payload ID</th><th>Mapping Sheet</th><th>Verifier Diagnosis</th><th>Ground Truth</th></tr>
+          </thead>
+          <tbody id="traceBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="adrs" class="section card">
+      <h2>Architecture Decision Records</h2>
+      <div class="adr-grid">
+        <div class="adr-card">
+          <h3>ADR-001: Executable Semantic Oracle</h3>
+          <p>Use Decimal and ElementTree invariants instead of XSD/JSON Schema checks alone to catch silent financial corruption.</p>
+        </div>
+        <div class="adr-card">
+          <h3>ADR-002: Four Semantic Loss Classes</h3>
+          <p>Isolate FX precision truncation, repeated-tag collapse, timezone stripping, and xsi:nil conflation without diff noise.</p>
+        </div>
+        <div class="adr-card">
+          <h3>ADR-003: Resolution Floor &amp; CI Gate</h3>
+          <p>Disclose the 0.321% statistical false-positive floor and fail closed with CLI exit code 2 on any detected loss.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built by Lesley Cherian (github.com/levi5785/soap-rest-mapping-verifier) | Moon Spell Theme | MIT License
+    </footer>
+  </main>
+
+  <script>
+    const rows = [{"payload_id": "MAP-42-0001", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0002", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0003", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0004", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0005", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0006", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0007", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0008", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0009", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0010", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0011", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0012", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0013", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0014", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0015", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0016", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0017", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0018", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0019", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0020", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0021", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0022", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0023", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0024", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0025", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0026", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0027", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0028", "sheet": "100% MAPPED", "loss": "precision_truncation", "gt": "precision_truncation"}, {"payload_id": "MAP-42-0029", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0030", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0031", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0032", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0033", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0034", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0035", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0036", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0037", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0038", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0039", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0040", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0041", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0042", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0043", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0044", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0045", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0046", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0047", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0048", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0049", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0050", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0051", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0052", "sheet": "100% MAPPED", "loss": "cardinality_collapse", "gt": "cardinality_collapse"}, {"payload_id": "MAP-42-0053", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0054", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0055", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0056", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0057", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0058", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0059", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0060", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0061", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0062", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0063", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0064", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0065", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0066", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0067", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0068", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0069", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0070", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0071", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0072", "sheet": "100% MAPPED", "loss": "timezone_strip", "gt": "timezone_strip"}, {"payload_id": "MAP-42-0073", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0074", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0075", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0076", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0077", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0078", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0079", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}, {"payload_id": "MAP-42-0080", "sheet": "100% MAPPED", "loss": "null_empty_conflation", "gt": "null_empty_conflation"}];
+    const tbody = document.getElementById("traceBody");
+    const searchBox = document.getElementById("searchBox");
+    const lossFilter = document.getElementById("lossFilter");
+
+    function render() {
+      const q = searchBox.value.trim().toLowerCase();
+      const cls = lossFilter.value;
+      const filtered = rows.filter(r => {
+        if (cls !== "ALL" && r.loss !== cls) return false;
+        if (q && !r.payload_id.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${r.payload_id}</strong></td>
+          <td><span class="badge sand">${r.sheet}</span></td>
+          <td><span class="badge loss">${r.loss}</span></td>
+          <td><span class="badge ok">${r.gt}</span></td>
+        </tr>
+      `).join("");
+    }
+    searchBox.addEventListener("input", render);
+    lossFilter.addEventListener("change", render);
+    render();
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+  </script>
 </body>
 </html>

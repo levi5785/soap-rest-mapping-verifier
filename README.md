@@ -1,33 +1,169 @@
-<p align="center"><img src="docs/banner.svg" alt="soap-rest-mapping-verifier hero banner" width="100%"></p>
-
 <p align="center">
-  <a href="https://github.com/levi5785/soap-rest-mapping-verifier/actions/workflows/ci.yml"><img src="https://github.com/levi5785/soap-rest-mapping-verifier/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
-  <a href="https://levi5785.github.io/soap-rest-mapping-verifier/"><img src="https://img.shields.io/badge/Interactive-Explorer-F43F8E?style=flat" alt="Interactive Explorer"></a>
-  <a href="docs/metrics.json"><img src="https://img.shields.io/badge/Tests-72%20passing%20(98.5%25%20cov)-10B981?style=flat" alt="Tests"></a>
+  <img src="docs/banner.svg" alt="soap-rest-mapping-verifier banner" width="100%" />
 </p>
 
-<p align="center"><strong>A field-by-field mapping spreadsheet confirms every XML tag maps to a JSON key, so it structurally cannot detect silent precision, cardinality, timezone, or null collapse during SOAP-to-REST migration.</strong></p>
+<p align="center">
+  <a href="https://github.com/levi5785/soap-rest-mapping-verifier/actions/workflows/ci.yml">
+    <img src="https://github.com/levi5785/soap-rest-mapping-verifier/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+  </a>
+  <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-7b5293?style=flat-square" alt="Python" />
+  <img src="https://img.shields.io/badge/tests-72%20passing-d9c494?style=flat-square" alt="Tests" />
+  <img src="https://img.shields.io/badge/coverage-98.8%25-bbedef?style=flat-square" alt="Coverage" />
+  <img src="https://img.shields.io/badge/receipts-12%2F12%20verified-edabf2?style=flat-square" alt="Receipts" />
+  <img src="https://img.shields.io/badge/license-MIT-24172e?style=flat-square" alt="License" />
+</p>
 
-## The Uncomfortable Numbers
+# soap-rest-mapping-verifier
 
-- Across **400 payloads** that pass 100% field mapping, **88 of 400** suffer **22.0% silent semantic loss**.
-- The verifier catches **88 of 88 losses** with **0 false positives**, bounded by a **0.321% resolution floor** over 312 clean payloads.
-- Verified offline by **72 tests** at **98.5% line coverage**.
+**Executable SOAP/XML to REST/JSON semantic fidelity verifier catching silent precision, cardinality, timezone, and nil losses.**
 
-## Quickstart
+> **Live Moon Spell Web Explorer:** [https://levi5785.github.io/soap-rest-mapping-verifier/](https://levi5785.github.io/soap-rest-mapping-verifier/)
+
+## 1. The Operational Problem
+
+During core banking API modernization from legacy SOAP/XML gateways to REST/JSON microservices, business analysts and integration teams typically sign off once an Excel mapping sheet shows 100% field coverage and both payloads pass XSD/JSON Schema checks. However, schema-valid translations routinely introduce silent financial corruption: 4-decimal FX rates rounded to 2-decimal floats, repeated `<Fee>` elements collapsed into a single value, timezone offsets (`+04:00`) stripped to naive timestamps, and XML `nil="true"` conflated with empty strings.
+
+`soap-rest-mapping-verifier` executes deterministic semantic invariants (`decimal.Decimal` and `xml.etree.ElementTree`) across paired XML/JSON payloads, quantifies silent losses by defect class, discloses the statistical false-positive resolution floor, and blocks defective middleware releases via CLI exit code `2`.
+
+## 2. The Uncomfortable Finding
+
+Across **400 schema-valid** SOAP-to-REST payment pairs marked `100% MAPPED` in static mapping sheets (`0` warnings), **88 of 400** (**22.0%**) suffer silent semantic corruption. The executable oracle catches **88/88** losses with **0 false positives** across all 312 clean pairs (statistical resolution floor: **0.321%**).
+
+<p align="center">
+  <img src="docs/charts/overview_comparison.png" alt="Silent Semantic Losses Inside 100%-Mapped SOAP-to-REST Payloads" width="96%" />
+</p>
+
+## 3. Architecture
+
+The verifier runs on pure Python stdlib (`xml.etree.ElementTree`, `decimal.Decimal`, `json`, `argparse`) with zero external runtime dependencies beyond `PyYAML` for CI checks.
+
+<p align="center">
+  <img src="docs/architecture.svg" alt="SOAP-to-REST Semantic Verification Pipeline" width="96%" />
+</p>
+
+## 4. Terminal Walkthrough
+
+<p align="center">
+  <img src="docs/evidence/demo.gif" alt="soap-rest-mapping-verifier terminal demo" width="88%" />
+</p>
+
+## 5. Quickstart & CLI Contract
+
+### Prerequisites
+- Python 3.11+ (stdlib-only runtime; `PyYAML` for CI workflow checks)
+
+### Run Locally
 
 ```bash
-PYTHONPATH=src python3 -m soap_rest_mapping_verifier.cli audit --allow-faults
+# Clone and install
+git clone https://github.com/levi5785/soap-rest-mapping-verifier.git
+cd soap-rest-mapping-verifier
+python -m pip install -e .
+
+# 1. Run strict semantic gate (exits 2 when silent translation losses are caught)
+python -m soap_rest_mapping_verifier.cli audit
+
+# 2. Print diagnostic breakdown in exploratory mode (exits 0)
+python -m soap_rest_mapping_verifier.cli audit --allow-faults
+
+# 3. Emit machine-readable JSON for integration dashboards
+python -m soap_rest_mapping_verifier.cli audit --json --allow-faults
+```
+
+### Exit-Code Contract
+
+| Exit Code | Meaning | When Triggered |
+| :---: | :--- | :--- |
+| `0` | Clean / Allowed | Zero semantic losses detected, or `--allow-faults` is explicitly passed |
+| `2` | Semantic Loss Blocked | Verifier catches `> 0` silent XML-to-JSON losses without `--allow-faults` |
+| `1` | Input Error | Invalid `--total < 100` or malformed CLI arguments |
+
+## 6. Reproducible Experiment Receipts
+
+Every figure below is generated by `experiments/run_all.py`, recorded in `docs/metrics.json`, and verified verbatim against this README by `tools/check_numbers.py`.
+
+### Experiment 1: Mapping Sheet vs. Semantic Oracle (`exp1_loss_summary.json`)
+
+| Metric | Value | Operational Meaning |
+| :--- | :---: | :--- |
+| Total Paired Payloads | **400** | Deterministic XML/JSON test batch (`seed=42`) |
+| Mapping Sheet Flagged | **0** | Static XPath-to-JSON sheet reports `100% MAPPED` |
+| True Silent Losses | **88 of 400** (**22.0%**) | Schema-valid payloads carrying silent semantic drift |
+| Verifier Exact Matches | **88/88** | 100% recall across all four loss classes |
+| False Positives | **0 false positives** | Zero clean payloads falsely rejected |
+| Resolution Floor (`exp3_floor.json`) | **0.321%** | Honest statistical floor (`1 / 312` clean pairs) |
+
+### Experiment 2: Silent Loss Breakdown by Class (`exp2_by_class.json`)
+
+| Loss Class | Sheet Flagged | Verifier Caught | Root Translation Defect |
+| :--- | :---: | :---: | :--- |
+| `precision_truncation` | 0 | **28** | 4-decimal FX rates (`3.6725`) rounded to 2-decimal floats (28 payloads) |
+| `cardinality_collapse` | 0 | **24** | Repeated `<Fee>` XML tags overwritten into 1 JSON item (24 payloads) |
+| `timezone_strip` | 0 | **20** | `+04:00` GST offset silently dropped from `<Ts>` (20 payloads) |
+| `null_empty_conflation` | 0 | **16** | XML `nil="true"` converted to `""` instead of JSON `null` (16 payloads) |
+
+## 7. SQL & Policy Configuration
+
+- `config/policy.json` records the semantic guardrails (`max_decimal_places: 4`, `require_tz: true`, `preserve_nil: true`).
+- `sql/audit_views.sql` defines `mapping_audit_runs` for persisting payload schema-validity flags alongside diagnosed semantic loss classes.
+
+## 8. Architecture Decision Records (ADRs)
+
+| ADR | Decision | Rationale |
+| :--- | :--- | :--- |
+| [ADR-001](docs/adr/ADR-001-executable-semantic-oracle.md) | Executable Decimal + ElementTree oracle | Catches silent corruption invisible to Excel sheets and schema checks |
+| [ADR-002](docs/adr/ADR-002-four-semantic-loss-classes.md) | Four deterministic banking loss classes | Eliminates diff noise while pinpointing exact serializer bugs |
+| [ADR-003](docs/adr/ADR-003-resolution-floor-and-ci-gate.md) | Statistical floor disclosure + exit code 2 | Reports honest `0.321%` floor and fails closed in middleware CI |
+
+## 9. Scope Boundary & Limitations
+
+- **Priority Classification:** If a single payload suffers two simultaneous defects (e.g., both FX truncation and timezone stripping), `verify_pair()` reports the highest-priority financial defect first (`precision_truncation` -> `cardinality_collapse` -> `timezone_strip` -> `null_empty_conflation`).
+- **Statistical Floor (ADR-003):** Zero false positives on 312 clean pairs bounds the observed false-positive resolution at `0.321%`, not an infinite-sample zero guarantee.
+
+## 10. Repository Layout
+
+```text
+soap-rest-mapping-verifier/
+├── .github/workflows/ci.yml        # Python 3.11-3.13 matrix, receipts, CLI gate tests
+├── config/policy.json              # Decimal precision, timezone, and nil policy
+├── docs/
+│   ├── adr/                        # 3 full Architecture Decision Records
+│   ├── charts/                     # overview_comparison.png (Moon Spell palette)
+│   ├── evidence/                   # demo.gif + manifest.json
+│   ├── experiments/                # exp1..exp3 JSON artifacts
+│   ├── architecture.svg            # Moon Spell system diagram
+│   ├── banner.svg                  # Moon Spell repository banner
+│   ├── index.html                  # Full-page Moon Spell GitHub Pages explorer
+│   ├── styles.css                  # External full-page Moon Spell stylesheet
+│   └── metrics.json                # Machine-checked receipt manifest
+├── experiments/run_all.py          # Deterministic 3-experiment runner
+├── sql/audit_views.sql             # Relational audit table schema
+├── src/soap_rest_mapping_verifier/
+│   ├── cli.py                      # Hardened CLI with exit codes (0/2/1) & JSON mode
+│   └── engine.py                   # XML/JSON semantic oracle & pair generator
+├── tests/test_properties.py        # 72 unit, property, and CLI exit-code tests
+└── tools/                          # Hygiene, AST lint, coverage, and receipt checkers
+```
+
+## 11. Verification & Receipt Audit
+
+Run the full offline verification pipeline (hygiene, AST lint, **72 tests** at **98.8%** line coverage, and 12/12 phrase-anchored README receipts):
+
+```bash
 make verify
 ```
 
-## Architecture and Evidence
+On Windows PowerShell / CMD:
 
-<p align="center"><img src="docs/architecture.svg" alt="Architecture" width="100%"></p>
-<p align="center"><img src="docs/charts/overview_comparison.png" alt="Comparison chart" width="95%"></p>
+```bat
+verify.bat
+```
 
-## Architecture Decision Records
+## 12. Engineering & CI/CD Guarantees
 
-1. [ADR-001: Exact Decimal and XML Cardinality Checks](docs/adr/ADR-001-decimal-cardinality.md)
-2. [ADR-002: Timezone Offset and xsi:nil Preservation](docs/adr/ADR-002-timezone-nil.md)
-3. [ADR-003: Measurement Boundary on External WSDL/ESB Transforms](docs/adr/ADR-003-measurement-boundary.md)
+- **Zero Drift Receipts:** `tools/check_numbers.py` verifies all 12 phrase-anchored receipts in this README against `docs/metrics.json` and raw experiment artifacts on every push.
+- **Reproducible Matrix CI:** `.github/workflows/ci.yml` runs across Python `3.11`, `3.12`, and `3.13` on `main`/`master` and `workflow_dispatch`, verifying exit code `2` (loss blocked) and exit code `0` (`--allow-faults`).
+
+## 13. License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Lesley Cherian.

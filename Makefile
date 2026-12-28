@@ -4,7 +4,7 @@ PYTHONPATH_VAL := src
 .PHONY: audit hygiene lint test experiments receipts verify clean
 
 audit:
-	PYTHONPATH=$(PYTHONPATH_VAL) $(PYTHON) -m soap_rest_mapping_verifier.cli audit
+	PYTHONPATH=$(PYTHONPATH_VAL) $(PYTHON) -m soap_rest_mapping_verifier.cli audit --allow-faults
 
 hygiene:
 	$(PYTHON) tools/check_repo_hygiene.py

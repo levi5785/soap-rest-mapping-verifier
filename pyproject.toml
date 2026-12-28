@@ -4,20 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "soap-rest-mapping-verifier"
-version = "1.0.0"
-description = "SOAP/XML to REST/JSON semantic-loss verifier for banking API migrations."
+version = "1.1.0"
+description = "Executable SOAP/XML to REST/JSON semantic fidelity verifier catching silent precision, cardinality, timezone, and nil losses."
 readme = "README.md"
-license = { text = "MIT" }
-authors = [{ name = "Lesley Cherian", email = "lesleycherianoffice@gmail.com" }]
 requires-python = ">=3.11"
-dependencies = []
+license = {text = "MIT"}
+authors = [{name = "Lesley Cherian", email = "lesleycherianoffice@gmail.com"}]
+dependencies = [
+    "PyYAML>=6.0",
+]
 
 [project.scripts]
 soap-rest-verify = "soap_rest_mapping_verifier.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.ruff]
-line-length = 100
-target-version = "py311"

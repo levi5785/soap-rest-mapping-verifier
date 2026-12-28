@@ -1,45 +1,95 @@
 {
+  "project": "soap-rest-mapping-verifier",
   "metrics": {
     "tests_total": 72,
-    "coverage_line_pct": 98.5,
+    "tests_failed": 0,
+    "coverage_line_pct": 98.8,
     "total_payloads": 400,
     "true_losses": 88,
     "silent_loss_pct": 22.0,
     "exact_matches": 88,
     "false_positives": 0,
-    "resolution_floor_pct": 0.321
+    "resolution_floor_pct": 0.321,
+    "precision_truncation": 28,
+    "cardinality_collapse": 24,
+    "timezone_strip": 20,
+    "null_empty_conflation": 16
   },
-  "anchors": {
-    "tests_total": [
-      "{} tests"
-    ],
-    "coverage_line_pct": [
-      "{}% line coverage"
-    ],
-    "total_payloads": [
-      "{} payloads"
-    ],
-    "true_losses": [
-      "{} of 400"
-    ],
-    "silent_loss_pct": [
-      "{}% silent semantic loss"
-    ],
-    "exact_matches": [
-      "{} of 88 losses"
-    ],
-    "false_positives": [
-      "{} false positives"
-    ],
-    "resolution_floor_pct": [
-      "{}% resolution floor"
-    ]
-  },
-  "checked_documents": [
-    "README.md",
-    "CHANGELOG.md",
-    "docs/adr/ADR-001-decimal-cardinality.md",
-    "docs/adr/ADR-002-timezone-nil.md",
-    "docs/adr/ADR-003-measurement-boundary.md"
+  "receipts": [
+    {
+      "key": "total_payloads",
+      "anchors": [
+        "400 schema-valid",
+        "400 pairs"
+      ]
+    },
+    {
+      "key": "true_losses",
+      "anchors": [
+        "88 of 400",
+        "88/88"
+      ]
+    },
+    {
+      "key": "silent_loss_pct",
+      "anchors": [
+        "22.0%"
+      ]
+    },
+    {
+      "key": "exact_matches",
+      "anchors": [
+        "88/88",
+        "88 of 88"
+      ]
+    },
+    {
+      "key": "false_positives",
+      "anchors": [
+        "0 false positives"
+      ]
+    },
+    {
+      "key": "resolution_floor_pct",
+      "anchors": [
+        "0.321%"
+      ]
+    },
+    {
+      "key": "precision_truncation",
+      "anchors": [
+        "28 payloads"
+      ]
+    },
+    {
+      "key": "cardinality_collapse",
+      "anchors": [
+        "24 payloads"
+      ]
+    },
+    {
+      "key": "timezone_strip",
+      "anchors": [
+        "20 payloads"
+      ]
+    },
+    {
+      "key": "null_empty_conflation",
+      "anchors": [
+        "16 payloads"
+      ]
+    },
+    {
+      "key": "tests_total",
+      "anchors": [
+        "72 tests"
+      ]
+    },
+    {
+      "key": "coverage_line_pct",
+      "anchors": [
+        "98.8%"
+      ]
+    }
   ]
 }

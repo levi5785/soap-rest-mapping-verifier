@@ -1,27 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="soap-rest-mapping-verifier hero banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090D1A"/>
-      <stop offset="55%" stop-color="#131932"/>
-      <stop offset="100%" stop-color="#28112B"/>
+    <linearGradient id="moonBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#24172e"/>
+      <stop offset="52%" stop-color="#7b5293"/>
+      <stop offset="100%" stop-color="#5c3d72"/>
     </linearGradient>
-    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FBCFE8"/>
-      <stop offset="50%" stop-color="#F472B6"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
+    <linearGradient id="spellBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7b5293"/>
+      <stop offset="35%" stop-color="#d9c494"/>
+      <stop offset="70%" stop-color="#edabf2"/>
+      <stop offset="100%" stop-color="#bbedef"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="270" rx="18" fill="url(#bgGrad)"/>
-  <rect x="18" y="18" width="1164" height="234" rx="14" fill="none" stroke="#831843" stroke-width="1.5"/>
-  <text x="56" y="88" font-family="DejaVu Sans, Arial, sans-serif" font-size="42" font-weight="700" fill="url(#titleGrad)">soap-rest-mapping-verifier</text>
-  <text x="56" y="126" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#E2E8F0">SOAP/XML to REST/JSON Semantic Fidelity Verifier</text>
-  <rect x="56" y="156" width="340" height="68" rx="10" fill="#151D38" stroke="#4C1D95"/>
-  <text x="74" y="182" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#F9A8D4">SILENT SEMANTIC LOSS</text>
-  <text x="74" y="210" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#FB7185">22.0%</text>
-  <rect x="416" y="156" width="340" height="68" rx="10" fill="#151D38" stroke="#4C1D95"/>
-  <text x="434" y="182" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#F9A8D4">EXACT ATTRIBUTION</text>
-  <text x="434" y="210" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#34D399">88/88</text>
-  <rect x="776" y="156" width="368" height="68" rx="10" fill="#151D38" stroke="#4C1D95"/>
-  <text x="794" y="182" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#F9A8D4">RESOLUTION FLOOR</text>
-  <text x="794" y="210" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#FBBF24">0.321%</text>
+  <rect width="1200" height="220" rx="14" fill="url(#moonBg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#spellBar)"/>
+  <circle cx="1050" cy="40" r="145" fill="#edabf2" fill-opacity="0.14"/>
+  <circle cx="910" cy="195" r="115" fill="#bbedef" fill-opacity="0.12"/>
+  <text x="56" y="72" fill="#d9c494" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">SOAP/XML TO REST/JSON SEMANTIC FIDELITY VERIFIER</text>
+  <text x="56" y="124" fill="#fbe3f6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="40" font-weight="800">soap-rest-mapping-verifier</text>
+  <text x="56" y="164" fill="#bbedef" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17">Catching silent precision, cardinality, timezone, and nil losses inside 100%-mapped payloads</text>
+  <rect x="850" y="48" width="296" height="122" rx="12" fill="#24172e" fill-opacity="0.78" stroke="#edabf2" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="874" y="82" fill="#d9c494" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1">SILENT LOSSES CAUGHT</text>
+  <text x="874" y="122" fill="#bbedef" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="34" font-weight="800">88/88 (22.0%)</text>
+  <text x="874" y="148" fill="#fbe3f6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">0 FP | 0.321% resolution floor</text>
 </svg>
