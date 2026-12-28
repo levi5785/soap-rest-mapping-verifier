@@ -1,0 +1,482 @@
+[
+  {
+    "payload_id": "MAP-42-0001",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0002",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0003",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0004",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0005",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0006",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0007",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0008",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0009",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0010",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0011",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0012",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0013",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0014",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0015",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0016",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0017",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0018",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0019",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0020",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0021",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0022",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0023",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0024",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0025",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0026",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0027",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0028",
+    "sheet": "100% MAPPED",
+    "loss": "precision_truncation",
+    "gt": "precision_truncation"
+  },
+  {
+    "payload_id": "MAP-42-0029",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0030",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0031",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0032",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0033",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0034",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0035",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0036",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0037",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0038",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0039",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0040",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0041",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0042",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0043",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0044",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0045",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0046",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0047",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0048",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0049",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0050",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0051",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0052",
+    "sheet": "100% MAPPED",
+    "loss": "cardinality_collapse",
+    "gt": "cardinality_collapse"
+  },
+  {
+    "payload_id": "MAP-42-0053",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0054",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0055",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0056",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0057",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0058",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0059",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0060",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0061",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0062",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0063",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0064",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0065",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0066",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0067",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0068",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0069",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0070",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0071",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0072",
+    "sheet": "100% MAPPED",
+    "loss": "timezone_strip",
+    "gt": "timezone_strip"
+  },
+  {
+    "payload_id": "MAP-42-0073",
+    "sheet": "100% MAPPED",
+    "loss": "null_empty_conflation",
+    "gt": "null_empty_conflation"
+  },
+  {
+    "payload_id": "MAP-42-0074",
+    "sheet": "100% MAPPED",
+    "loss": "null_empty_conflation",
+    "gt": "null_empty_conflation"
+  },
+  {
+    "payload_id": "MAP-42-0075",
+    "sheet": "100% MAPPED",
+    "loss": "null_empty_conflation",
+    "gt": "null_empty_conflation"
+  },
+  {
+    "payload_id": "MAP-42-0076",
+    "sheet": "100% MAPPED",
+    "loss": "null_empty_conflation",
+    "gt": "null_empty_conflation"
+  },
+  {
+    "payload_id": "MAP-42-0077",
+    "sheet": "100% MAPPED",
+    "loss": "null_empty_conflation",
+    "gt": "null_empty_conflation"
+  },
+  {
+    "payload_id": "MAP-42-0078",
+    "sheet": "100% MAPPED",
+    "loss": "null_empty_conflation",
+    "gt": "null_empty_conflation"
+  },
+  {
+    "payload_id": "MAP-42-0079",
+    "sheet": "100% MAPPED",
+    "loss": "null_empty_conflation",
+    "gt": "null_empty_conflation"
+  },
+  {
+    "payload_id": "MAP-42-0080",
+    "sheet": "100% MAPPED",
+    "loss": "null_empty_conflation",
+    "gt": "null_empty_conflation"
+  }
+]

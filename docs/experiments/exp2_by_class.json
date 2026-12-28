@@ -1,0 +1,6 @@
+{
+  "precision_truncation": 28,
+  "cardinality_collapse": 24,
+  "timezone_strip": 20,
+  "null_empty_conflation": 16
+}

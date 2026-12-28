@@ -1,0 +1,14 @@
+{
+  "total_payloads": 400,
+  "true_losses": 88,
+  "silent_loss_pct": 22.0,
+  "exact_matches": 88,
+  "false_positives": 0,
+  "resolution_floor_pct": 0.321,
+  "by_class": {
+    "precision_truncation": 28,
+    "cardinality_collapse": 24,
+    "timezone_strip": 20,
+    "null_empty_conflation": 16
+  }
+}

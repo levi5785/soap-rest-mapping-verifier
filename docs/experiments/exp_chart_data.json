@@ -1,0 +1,24 @@
+{
+  "title": "Silent Semantic Losses Inside 100%-Mapped SOAP-to-REST Payloads",
+  "labels": [
+    "precision\ntruncation",
+    "cardinality\ncollapse",
+    "timezone\nstrip",
+    "null\nempty\nconflation"
+  ],
+  "series_a_name": "Mapping Sheet Flagged",
+  "series_a": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "series_b_name": "Semantic Verifier Caught",
+  "series_b": [
+    28,
+    24,
+    20,
+    16
+  ],
+  "ylabel": "Payloads (count)"
+}

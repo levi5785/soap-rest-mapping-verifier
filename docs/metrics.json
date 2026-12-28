@@ -1,0 +1,45 @@
+{
+  "metrics": {
+    "tests_total": 72,
+    "coverage_line_pct": 98.5,
+    "total_payloads": 400,
+    "true_losses": 88,
+    "silent_loss_pct": 22.0,
+    "exact_matches": 88,
+    "false_positives": 0,
+    "resolution_floor_pct": 0.321
+  },
+  "anchors": {
+    "tests_total": [
+      "{} tests"
+    ],
+    "coverage_line_pct": [
+      "{}% line coverage"
+    ],
+    "total_payloads": [
+      "{} payloads"
+    ],
+    "true_losses": [
+      "{} of 400"
+    ],
+    "silent_loss_pct": [
+      "{}% silent semantic loss"
+    ],
+    "exact_matches": [
+      "{} of 88 losses"
+    ],
+    "false_positives": [
+      "{} false positives"
+    ],
+    "resolution_floor_pct": [
+      "{}% resolution floor"
+    ]
+  },
+  "checked_documents": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/adr/ADR-001-decimal-cardinality.md",
+    "docs/adr/ADR-002-timezone-nil.md",
+    "docs/adr/ADR-003-measurement-boundary.md"
+  ]
+}
